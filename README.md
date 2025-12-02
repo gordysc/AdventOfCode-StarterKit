@@ -116,6 +116,8 @@ The puzzle description for part one...
 The puzzle description for part two...
 ```
 
+You can download a Markdown version of each day's puzzle using the [Advent Of Code](https://chromewebstore.google.com/detail/advent-of-code-to-markdow/bhhioamnpnhgcakbdnkgmnjjbjolfjmj?pli=1) markdown extension for chrome.
+
 ### File Naming Convention
 
 - **Solvers**: `src/lib/solvers/{year}/day{XX}.ts` (e.g., `day01.ts`, `day25.ts`)
