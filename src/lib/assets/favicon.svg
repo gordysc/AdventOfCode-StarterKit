@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Christmas Tree</title>
+  <!-- Star -->
+  <polygon points="64,4 68,16 80,16 70,24 74,36 64,28 54,36 58,24 48,16 60,16" fill="#FFD700"/>
+  <!-- Tree layers -->
+  <polygon points="64,20 84,48 44,48" fill="#228B22"/>
+  <polygon points="64,36 92,72 36,72" fill="#228B22"/>
+  <polygon points="64,56 100,100 28,100" fill="#228B22"/>
+  <!-- Trunk -->
+  <rect x="54" y="100" width="20" height="24" fill="#8B4513"/>
+</svg>

@@ -1,0 +1,608 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.625rem;
+  /* Light mode - Warm & Cozy Christmas palette */
+  --background: oklch(0.97 0.012 30);
+  --foreground: oklch(0.18 0.03 20);
+  --card: oklch(0.99 0.008 30);
+  --card-foreground: oklch(0.18 0.03 20);
+  --popover: oklch(0.99 0.008 30);
+  --popover-foreground: oklch(0.18 0.03 20);
+  /* Vibrant Christmas Red as primary */
+  --primary: oklch(0.55 0.24 25);
+  --primary-foreground: oklch(0.98 0.005 30);
+  /* Vibrant Christmas Green as secondary */
+  --secondary: oklch(0.52 0.16 150);
+  --secondary-foreground: oklch(0.98 0.005 30);
+  --muted: oklch(0.94 0.02 30);
+  --muted-foreground: oklch(0.4 0.03 20);
+  /* Frost blue accent with warm undertone */
+  --accent: oklch(0.82 0.1 220);
+  --accent-foreground: oklch(0.18 0.03 20);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.88 0.03 30);
+  --input: oklch(0.92 0.02 30);
+  --ring: oklch(0.6 0.14 220);
+  /* Festive chart colors - vibrant palette */
+  --chart-1: oklch(0.55 0.24 25);
+  --chart-2: oklch(0.52 0.16 150);
+  --chart-3: oklch(0.65 0.12 220);
+  --chart-4: oklch(0.55 0.1 250);
+  --chart-5: oklch(0.5 0.14 200);
+  --sidebar: oklch(0.96 0.015 30);
+  --sidebar-foreground: oklch(0.18 0.03 20);
+  --sidebar-primary: oklch(0.55 0.24 25);
+  --sidebar-primary-foreground: oklch(0.98 0.005 30);
+  --sidebar-accent: oklch(0.52 0.16 150);
+  --sidebar-accent-foreground: oklch(0.98 0.005 30);
+  --sidebar-border: oklch(0.88 0.03 30);
+  --sidebar-ring: oklch(0.6 0.14 220);
+
+  /* Custom Vibrant Christmas colors - warm & saturated for light mode */
+  --christmas-red: oklch(0.55 0.26 25);
+  --christmas-red-light: oklch(0.62 0.24 25);
+  --christmas-red-dark: oklch(0.48 0.28 25);
+  --christmas-green: oklch(0.5 0.18 150);
+  --christmas-green-light: oklch(0.58 0.16 150);
+  --christmas-green-dark: oklch(0.42 0.2 150);
+  /* Frost blue accent colors - visible in light mode */
+  --frost-blue: oklch(0.6 0.14 220);
+  --frost-blue-light: oklch(0.7 0.12 220);
+  --frost-blue-dark: oklch(0.5 0.16 220);
+  --ice-blue: oklch(0.78 0.1 220);
+  --ice-blue-light: oklch(0.88 0.08 220);
+  --ice-blue-dark: oklch(0.68 0.12 220);
+  --snow-white: oklch(0.99 0.008 30);
+  --silver: oklch(0.78 0.025 250);
+  --silver-light: oklch(0.86 0.02 250);
+  --silver-dark: oklch(0.68 0.03 250);
+}
+
+.dark {
+  /* Dark mode - Cold Winter Night with Northern Lights feel */
+  --background: oklch(0.12 0.025 250);
+  --foreground: oklch(0.95 0.01 220);
+  --card: oklch(0.16 0.03 250);
+  --card-foreground: oklch(0.95 0.01 220);
+  --popover: oklch(0.16 0.03 250);
+  --popover-foreground: oklch(0.95 0.01 220);
+  /* Brighter Cool Christmas Red for dark mode */
+  --primary: oklch(0.62 0.18 15);
+  --primary-foreground: oklch(0.12 0.02 250);
+  /* Brighter Cool Christmas Green for dark mode */
+  --secondary: oklch(0.58 0.1 160);
+  --secondary-foreground: oklch(0.12 0.02 250);
+  --muted: oklch(0.22 0.025 250);
+  --muted-foreground: oklch(0.7 0.02 220);
+  /* Glowing frost blue accent */
+  --accent: oklch(0.7 0.1 220);
+  --accent-foreground: oklch(0.12 0.02 250);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(0.28 0.035 250);
+  --input: oklch(0.22 0.025 250);
+  --ring: oklch(0.7 0.12 220);
+  /* Festive chart colors for dark mode - aurora-inspired */
+  --chart-1: oklch(0.62 0.18 15);
+  --chart-2: oklch(0.58 0.1 160);
+  --chart-3: oklch(0.75 0.1 220);
+  --chart-4: oklch(0.65 0.12 280);
+  --chart-5: oklch(0.6 0.15 200);
+  --sidebar: oklch(0.14 0.03 250);
+  --sidebar-foreground: oklch(0.95 0.01 220);
+  --sidebar-primary: oklch(0.62 0.18 15);
+  --sidebar-primary-foreground: oklch(0.95 0.01 220);
+  --sidebar-accent: oklch(0.58 0.1 160);
+  --sidebar-accent-foreground: oklch(0.95 0.01 220);
+  --sidebar-border: oklch(0.28 0.035 250);
+  --sidebar-ring: oklch(0.7 0.12 220);
+
+  /* Custom Winter colors - dark mode variants - VIBRANT & FESTIVE */
+  --christmas-red: oklch(0.68 0.24 20);
+  --christmas-red-light: oklch(0.78 0.22 20);
+  --christmas-red-dark: oklch(0.58 0.26 20);
+  --christmas-green: oklch(0.72 0.18 145);
+  --christmas-green-light: oklch(0.82 0.16 145);
+  --christmas-green-dark: oklch(0.62 0.2 145);
+  /* Glowing icy accents for dark mode */
+  --frost-blue: oklch(0.8 0.12 220);
+  --frost-blue-light: oklch(0.88 0.1 220);
+  --frost-blue-dark: oklch(0.7 0.14 220);
+  --ice-blue: oklch(0.85 0.08 220);
+  --ice-blue-light: oklch(0.92 0.06 220);
+  --ice-blue-dark: oklch(0.75 0.1 220);
+  --snow-white: oklch(0.95 0.008 220);
+  --silver: oklch(0.75 0.025 250);
+  --silver-light: oklch(0.85 0.02 250);
+  --silver-dark: oklch(0.65 0.03 250);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Custom Winter Wonderland color utilities */
+  --color-christmas-red: var(--christmas-red);
+  --color-christmas-red-light: var(--christmas-red-light);
+  --color-christmas-red-dark: var(--christmas-red-dark);
+  --color-christmas-green: var(--christmas-green);
+  --color-christmas-green-light: var(--christmas-green-light);
+  --color-christmas-green-dark: var(--christmas-green-dark);
+  --color-frost-blue: var(--frost-blue);
+  --color-frost-blue-light: var(--frost-blue-light);
+  --color-frost-blue-dark: var(--frost-blue-dark);
+  --color-ice-blue: var(--ice-blue);
+  --color-ice-blue-light: var(--ice-blue-light);
+  --color-ice-blue-dark: var(--ice-blue-dark);
+  --color-snow-white: var(--snow-white);
+  --color-silver: var(--silver);
+  --color-silver-light: var(--silver-light);
+  --color-silver-dark: var(--silver-dark);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Snowfall animation - gentle drift */
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(25vh) translateX(10px) rotate(90deg);
+  }
+  50% {
+    transform: translateY(50vh) translateX(-5px) rotate(180deg);
+  }
+  75% {
+    transform: translateY(75vh) translateX(15px) rotate(270deg);
+  }
+  100% {
+    transform: translateY(95vh) translateX(0) rotate(360deg);
+  }
+}
+
+.snowflake {
+  animation: snowfall linear infinite;
+  top: -5vh;
+  font-family: sans-serif;
+  text-shadow: 0 0 3px rgba(255, 255, 255, 0.5);
+}
+
+/* Snow ground accumulation */
+.snow-ground {
+  height: 80px;
+}
+
+.snow-drift {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--snow-white);
+  border-radius: 100% 100% 0 0;
+}
+
+.snow-drift-back {
+  height: 50px;
+  opacity: 0.6;
+  transform: scaleX(1.1);
+}
+
+.snow-drift-mid {
+  height: 40px;
+  opacity: 0.8;
+  transform: scaleX(1.05);
+}
+
+.snow-drift-front {
+  height: 30px;
+  opacity: 1;
+  box-shadow: 0 -2px 10px rgba(255, 255, 255, 0.3);
+}
+
+/* Christmas lights */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+}
+
+.christmas-light {
+  width: 10px;
+  height: 14px;
+  border-radius: 50% 50% 50% 50%;
+  animation: twinkle 1.5s ease-in-out infinite;
+}
+
+.light-red {
+  background: radial-gradient(circle at 30% 30%, #ff6b6b, var(--christmas-red));
+  box-shadow:
+    0 0 8px var(--christmas-red),
+    0 0 15px var(--christmas-red);
+}
+
+.light-green {
+  background: radial-gradient(
+    circle at 30% 30%,
+    #7bed9f,
+    var(--christmas-green)
+  );
+  box-shadow:
+    0 0 8px var(--christmas-green),
+    0 0 15px var(--christmas-green);
+}
+
+.light-gold {
+  background: radial-gradient(circle at 30% 30%, #ffeaa7, #f9ca24);
+  box-shadow:
+    0 0 8px #f9ca24,
+    0 0 15px #f9ca24;
+}
+
+/* Puzzle section structure */
+.puzzle-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.puzzle-section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid color-mix(in oklch, var(--border) 50%, transparent);
+}
+
+.puzzle-section-marker {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+}
+
+.puzzle-section-marker--red {
+  background: linear-gradient(
+    135deg,
+    var(--christmas-red-light),
+    var(--christmas-red)
+  );
+  box-shadow:
+    0 0 8px var(--christmas-red),
+    0 0 16px var(--christmas-red),
+    0 0 24px color-mix(in oklch, var(--christmas-red) 50%, transparent);
+}
+
+:global(.dark) .puzzle-section-marker--red {
+  background: linear-gradient(
+    135deg,
+    var(--christmas-red-light),
+    var(--christmas-red)
+  );
+  box-shadow:
+    0 0 10px var(--christmas-red),
+    0 0 20px var(--christmas-red),
+    0 0 35px color-mix(in oklch, var(--christmas-red) 60%, transparent),
+    0 0 50px color-mix(in oklch, var(--christmas-red) 40%, transparent);
+}
+
+.puzzle-section-marker--green {
+  background: linear-gradient(
+    135deg,
+    var(--christmas-green-light),
+    var(--christmas-green)
+  );
+  box-shadow:
+    0 0 8px var(--christmas-green),
+    0 0 16px var(--christmas-green),
+    0 0 24px color-mix(in oklch, var(--christmas-green) 50%, transparent);
+}
+
+:global(.dark) .puzzle-section-marker--green {
+  background: linear-gradient(
+    135deg,
+    var(--christmas-green-light),
+    var(--christmas-green)
+  );
+  box-shadow:
+    0 0 10px var(--christmas-green),
+    0 0 20px var(--christmas-green),
+    0 0 35px color-mix(in oklch, var(--christmas-green) 60%, transparent),
+    0 0 50px color-mix(in oklch, var(--christmas-green) 40%, transparent);
+}
+
+.puzzle-section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.puzzle-section-title--red {
+  color: var(--christmas-red);
+  text-shadow:
+    0 0 10px color-mix(in oklch, var(--christmas-red) 50%, transparent),
+    0 0 20px color-mix(in oklch, var(--christmas-red) 30%, transparent);
+}
+
+:global(.dark) .puzzle-section-title--red {
+  color: var(--christmas-red-light);
+  text-shadow:
+    0 0 12px color-mix(in oklch, var(--christmas-red) 70%, transparent),
+    0 0 25px color-mix(in oklch, var(--christmas-red) 50%, transparent),
+    0 0 40px color-mix(in oklch, var(--christmas-red) 30%, transparent);
+}
+
+.puzzle-section-title--green {
+  color: var(--christmas-green);
+  text-shadow:
+    0 0 10px color-mix(in oklch, var(--christmas-green) 50%, transparent),
+    0 0 20px color-mix(in oklch, var(--christmas-green) 30%, transparent);
+}
+
+:global(.dark) .puzzle-section-title--green {
+  color: var(--christmas-green-light);
+  text-shadow:
+    0 0 12px color-mix(in oklch, var(--christmas-green) 70%, transparent),
+    0 0 25px color-mix(in oklch, var(--christmas-green) 50%, transparent),
+    0 0 40px color-mix(in oklch, var(--christmas-green) 30%, transparent);
+}
+
+/* Puzzle content markdown styles - refined typography */
+.puzzle-content {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: color-mix(in oklch, var(--foreground) 85%, transparent);
+  font-feature-settings:
+    "kern" 1,
+    "liga" 1;
+}
+
+.puzzle-content :global(p) {
+  margin-bottom: 1.25rem;
+}
+
+.puzzle-content :global(p:last-child) {
+  margin-bottom: 0;
+}
+
+/* Lists with proper spacing and markers */
+.puzzle-content :global(ul) {
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.puzzle-content :global(li) {
+  position: relative;
+  padding-left: 1.5rem;
+  color: color-mix(in oklch, var(--foreground) 85%, transparent);
+}
+
+.puzzle-content :global(li::before) {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background-color: var(--christmas-red);
+}
+
+.puzzle-content :global(li:nth-child(even)::before) {
+  background-color: var(--christmas-green);
+}
+
+/* Code blocks - festive and readable */
+.puzzle-content :global(code) {
+  position: relative;
+  margin-left: 0.125rem;
+  margin-right: 0.125rem;
+  border-radius: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
+  background-color: color-mix(in oklch, var(--christmas-red) 8%, var(--muted));
+  color: var(--foreground);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in oklch, var(--christmas-red) 20%, transparent);
+}
+
+/* Pre blocks for multi-line code */
+.puzzle-content :global(pre) {
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+  overflow-x: auto;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  background-color: color-mix(
+    in oklch,
+    var(--christmas-green) 5%,
+    var(--muted)
+  );
+  box-shadow: inset 0 0 0 1px
+    color-mix(in oklch, var(--christmas-green) 20%, transparent);
+}
+
+.puzzle-content :global(pre code) {
+  margin: 0;
+  display: block;
+  background-color: transparent;
+  padding: 0;
+  box-shadow: none;
+  font-size: 0.8125rem;
+  line-height: 1.625;
+}
+
+/* Emphasis styles - key information stands out */
+.puzzle-content :global(em) {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--christmas-red);
+}
+
+/* Strong/bold text with subtle highlight */
+.puzzle-content :global(strong) {
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+/* Links - Christmas green accent */
+.puzzle-content :global(a) {
+  font-weight: 500;
+  color: var(--christmas-green);
+  text-decoration: underline;
+  text-decoration-color: color-mix(
+    in oklch,
+    var(--christmas-green) 40%,
+    transparent
+  );
+  text-underline-offset: 2px;
+  transition:
+    color 150ms,
+    text-decoration-color 150ms;
+}
+
+.puzzle-content :global(a:hover) {
+  color: var(--christmas-green-light);
+  text-decoration-color: color-mix(
+    in oklch,
+    var(--christmas-green) 60%,
+    transparent
+  );
+}
+
+/* Tooltips (span with title) - hint at interactivity */
+.puzzle-content :global(span[title]) {
+  cursor: help;
+  border-bottom: 1px dashed
+    color-mix(in oklch, var(--christmas-red) 50%, transparent);
+  transition:
+    color 150ms,
+    border-color 150ms;
+}
+
+.puzzle-content :global(span[title]:hover) {
+  color: var(--christmas-red);
+  border-color: var(--christmas-red);
+}
+
+/* Blockquotes if present */
+.puzzle-content :global(blockquote) {
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+  border-left: 3px solid var(--christmas-red);
+  padding-left: 1rem;
+  font-style: italic;
+  color: var(--muted-foreground);
+}
+
+/* Horizontal rules */
+.puzzle-content :global(hr) {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-top: 1px solid
+    color-mix(in oklch, var(--christmas-red) 30%, var(--border));
+}
+
+/* Headers within puzzle content */
+.puzzle-content :global(h1),
+.puzzle-content :global(h2),
+.puzzle-content :global(h3),
+.puzzle-content :global(h4) {
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+}
+
+.puzzle-content :global(h1) {
+  font-size: 1.25rem;
+}
+
+.puzzle-content :global(h2) {
+  font-size: 1.125rem;
+}
+
+.puzzle-content :global(h3),
+.puzzle-content :global(h4) {
+  font-size: 1rem;
+}
+
+/* Tables if present */
+.puzzle-content :global(table) {
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+  width: 100%;
+  font-size: 0.875rem;
+}
+
+.puzzle-content :global(th) {
+  border-bottom: 2px solid var(--christmas-red);
+  padding-bottom: 0.5rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.puzzle-content :global(td) {
+  border-bottom: 1px solid
+    color-mix(in oklch, var(--christmas-green) 30%, var(--border));
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  color: color-mix(in oklch, var(--foreground) 85%, transparent);
+}
